@@ -6,7 +6,14 @@ import requests
 
 ROOT = Path(__file__).resolve().parent
 IMAGE_PATH = ROOT / "assets" / "alerta.webp"
-MESSAGE = "El grupo solo se abre por 48hs. Atento! 🔥"
+MESSAGE = """🚨 ¡ATENCIÓN! 🚨
+
+El grupo solo estará abierto durante 48 HORAS. Después, se cierra el acceso.
+
+🔥 Entrá ahora y no te quedes afuera:
+https://t.me/+bsoUbI6yPFhlM2Fh
+
+⏳ ¡El tiempo corre!"""
 
 
 def main() -> None:
