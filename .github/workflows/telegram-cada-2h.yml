@@ -1,10 +1,4 @@
-name: Aviso Telegram cada 2h
-
-on:
-  schedule:
-    - cron: "0 */2 * * *"
-  workflow_dispatch:
-  permissions:
+permissions:
   contents: read
 
 jobs:
@@ -20,6 +14,10 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Enviar imagen y mensaje
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot.py
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
