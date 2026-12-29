@@ -1,19 +1,20 @@
-name: Aviso Telegram cada 2h
-
-on:
-  schedule:
-    - cron: "0 */2 * * *"
-  workflow_dispatch:
+permissions:
+  contents: read
 
 jobs:
   enviar:
     runs-on: ubuntu-latest
     steps:
-      - name: Enviar mensaje a Telegram
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Enviar imagen y mensaje
         env:
-          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
-            -d "chat_id=${CHAT_ID}" \
-            -d "text=Acá va tu mensaje cada 2 horas."
+        run: python bot.py"
